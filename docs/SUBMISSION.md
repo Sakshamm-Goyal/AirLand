@@ -40,7 +40,7 @@ Hello Team LandConnect,
 Please find my submission for the LandConnect assignment below.
 
 GitHub repository: https://github.com/Sakshamm-Goyal/AirLand
-Android APK: https://expo.dev/artifacts/eas/koK3Cx2tLHbQNpUgiaefDeNk-KrkeCICPmGqzQnpeSo.apk  (hosted API: https://api.213-136-67-77.sslip.io/health)
+Android APK: https://expo.dev/artifacts/eas/fpzqe0RNdGK-j6t9_2KuYNiSof-Yv7vLNUFkaLmm3-o.apk  (hosted API: https://api.147-93-168-181.sslip.io/health)
 Demo video: https://youtu.be/-a1yCdTrvvo
 Technical documentation: https://github.com/Sakshamm-Goyal/AirLand/blob/main/docs/TECHNICAL.md
 AI tools usage summary: https://github.com/Sakshamm-Goyal/AirLand/blob/main/docs/AI_USAGE.md
@@ -79,7 +79,7 @@ Regards,
 
 ## 7. Final checklist (Wed 25 Nov, aim for 20:00 IST; hard deadline 23:59)
 - [x] Repo public; README renders; no secrets in history (checked before every push)
-- [x] API awake (`/health`), seeded, on Neon Frankfurt + LiveKit Cloud
+- [x] API awake (`/health`), seeded, on the Mumbai VM (API + Postgres) + LiveKit Cloud
 - [x] Docs linked from README (TECHNICAL, AI_USAGE, ARCHITECTURE, DECISIONS)
 - [ ] Latest APK installed on two phones: photo upload, call accept / decline / missed, voice + video, group meeting
 - [ ] AI_USAGE.md: fill in other tools and the parts I reworked myself

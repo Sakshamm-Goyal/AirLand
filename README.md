@@ -4,7 +4,7 @@ Land marketplace for **buyers, sellers and brokers**: browse plots, list land wi
 
 > Land deals in India already happen over WhatsApp calls. LandConnect keeps that familiar flow but ties every chat and call to a listing and keeps numbers private.
 
-**Demo:** [Android APK](https://expo.dev/artifacts/eas/koK3Cx2tLHbQNpUgiaefDeNk-KrkeCICPmGqzQnpeSo.apk) · [Demo video](https://youtu.be/-a1yCdTrvvo) · [Hosted API health](https://api.213-136-67-77.sslip.io/health)
+**Demo:** [Android APK](https://expo.dev/artifacts/eas/fpzqe0RNdGK-j6t9_2KuYNiSof-Yv7vLNUFkaLmm3-o.apk) · [Demo video](https://youtu.be/-a1yCdTrvvo) · [Hosted API health](https://api.147-93-168-181.sslip.io/health)
 
 Demo accounts: `buyer@demo.test`, `seller@demo.test`, `broker@demo.test`, password `landconnect123`.
 
@@ -21,7 +21,7 @@ Demo accounts: `buyer@demo.test`, `seller@demo.test`, `broker@demo.test`, passwo
 
 ## Stack
 
-**Hosting:** API in Docker on a VM behind Caddy (TLS) · PostgreSQL on Neon (Frankfurt, same region as the VM) · media on LiveKit Cloud · email via Resend
+**Hosting:** API and PostgreSQL in Docker on one VM in Mumbai behind Caddy (TLS) · media on LiveKit Cloud · email via Resend
 
 **Mobile:** Expo SDK 58 (React Native 0.88, New Architecture, React Compiler) · Expo Router with native tabs · TanStack Query · Zustand · LiveKit React Native · react-native-maps · Reanimated 4 · FlashList v2 · expo-image
 **API:** Node 24 (runs TypeScript directly) · Fastify 5 + Zod · Socket.IO 4 · Drizzle ORM · PostgreSQL · LiveKit server SDK · Nodemailer
@@ -74,7 +74,7 @@ npx eas-cli build -p android --profile preview    # installable APK, points at t
 
 ## Deploy the API
 
-Production runs on one VM with `docker compose` behind Caddy for TLS, Postgres on Neon and calls on LiveKit Cloud. Steps, firewall and the redeploy command: [deploy/README.md](deploy/README.md). Neon is linked with `neon.ts`; `neon deploy` writes the connection strings to `.env.local`. Keep the database in the same region as the API: a call invite makes several queries in a row, and Singapore ↔ France cost about 4 s per ring.
+Production runs on one VM in Mumbai with `docker compose` (API + Postgres) behind Caddy for TLS, and calls on LiveKit Cloud. Steps, firewall and the redeploy command: [deploy/README.md](deploy/README.md). Keep the database next to the API: a call invite makes several queries in a row (Singapore ↔ France cost about 4 s per ring; on the same box the phone rings in under 0.1 s). `neon.ts` links an optional Neon project (`neon deploy` writes `.env.local`).
 
 `render.yaml` is an alternative Render blueprint, and [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) covers running LiveKit yourself.
 

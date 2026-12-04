@@ -17,7 +17,7 @@
 
 - The visual direction (Airbnb-like) after trying two other styles.
 - Product rules: numbers never shared; roles switchable later; blocked people can't be messaged, called or added to groups (WhatsApp-like); emoji allowed in chat but not in names, titles or places; hard limits on every input.
-- Infrastructure: hosting the API on my own VM, moving the database next to it (Frankfurt) after the 4 s ring, and moving media to LiveKit Cloud after the congestion showed up.
+- Infrastructure: hosting the API on my own VM, moving the database next to it after the 4 s ring (Frankfurt, then the same box once the API moved to Mumbai), and moving media to LiveKit Cloud after the congestion showed up.
 
 ## What AI got wrong (and how it was caught)
 
@@ -42,7 +42,7 @@
 ## Parts I wrote or reworked myself
 
 - **Call audio routing.** Tested voice and video calls on two physical phones and reworked the routing: earpiece for voice, loudspeaker for video, a speaker toggle while ringing that carries into the call, and ringback/ringtone that stop the moment a call is answered or cancelled.
-- **Cross-region latency.** Diagnosed a call that took ~4 s to ring (the API in France, the database in Singapore, ~165 ms per query) and resolved it by moving the database to the API's region: about 7 ms per query and ~0.3 s to ring.
+- **Cross-region latency.** Diagnosed a call that took ~4 s to ring (the API in France, the database in Singapore, ~165 ms per query) and resolved it by moving the database to the API's region: about 7 ms per query and ~0.3 s to ring. After moving the server to Mumbai, put Postgres on the same VM (Neon has no Mumbai region): the phone rings ~80 ms after the invite.
 - **Calling and video conferencing on LiveKit Cloud.** After measuring congestion on the self-hosted India ↔ France media path, moved 1:1 calls and group meetings to LiveKit Cloud's nearest edge (connect time ~77 ms vs ~190 ms) and tuned the weak-connection warning so brief dips don't flash it.
 - **Optimisation and polish from device testing.** Keyboard and auto-scroll in chat, map pins, pull-to-refresh, photo upload on Android, calls staying alive when the app is minimised, and the WhatsApp-style meeting grid.
 - **The demo video:** recorded the calls on the phones and chose the scenes, order and timing.

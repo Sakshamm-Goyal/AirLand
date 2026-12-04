@@ -14,13 +14,13 @@ LandConnect is a React Native app where buyers, sellers and brokers find land, t
 flowchart LR
   App[Expo app] -- REST --> API[Fastify API]
   App <-- Socket.IO: chat + call signalling --> API
-  API --> DB[(PostgreSQL · Neon Frankfurt)]
+  API --> DB[(PostgreSQL · same VM)]
   API -- 10-min room tokens --> LK[LiveKit Cloud SFU]
   App <-- WebRTC media, nearest edge --> LK
   API -- codes --> Mail[Resend SMTP]
 ```
 
-Production: the API runs in Docker on a VM in France behind Caddy (TLS), Postgres is on Neon in Frankfurt (same region), media is on LiveKit Cloud, and email goes through Resend. Details in [deploy/README.md](../deploy/README.md).
+Production: the API and PostgreSQL run in Docker on one VM in Mumbai behind Caddy (TLS), so queries cost ~0 ms and the callee's phone rings ~80 ms after the invite; media is on LiveKit Cloud, and email goes through Resend. Details in [deploy/README.md](../deploy/README.md).
 
 ## 2. Technologies and why
 
@@ -33,7 +33,7 @@ Production: the API runs in Docker on a VM in France behind Caddy (TLS), Postgre
 | Data | PostgreSQL + Drizzle | Constraints and enums in the database, typed queries, generated SQL migrations |
 | Auth | Own JWT: argon2id, 15-min access, rotating refresh | The brief evaluates auth, so it's implemented rather than outsourced |
 | Server state on mobile | TanStack Query | Caching, pagination, optimistic updates; socket events write into the same cache |
-| Hosting | VM + Docker compose + Caddy, Neon Postgres, LiveKit Cloud, Resend | Free or near-free; one API instance (call state is in memory, see §7); DB next to the API; media at the edge nearest each phone |
+| Hosting | VM in Mumbai + Docker compose (API + Postgres) + Caddy, LiveKit Cloud, Resend | Close to Indian users; one API instance (call state is in memory, see §7); DB on the same box as the API; media at the edge nearest each phone |
 
 Alternatives considered (Stream, Agora, ZEGOCLOUD, Daily, Jitsi, Twilio, raw WebRTC) are compared in [DECISIONS.md](DECISIONS.md).
 
@@ -91,7 +91,7 @@ invite while either side is busy → busy
 | A block didn't stop messages in an existing chat | Found while building the block UI; enforced on `message:send` with a regression test |
 | **Release APK closed instantly on launch** (the dev build was fine) | Read the crash over `adb logcat`: R8 code shrinking had removed a class WorkManager's database loads by name. Turned R8 off for release builds (it would also have hit WebRTC's JNI classes). |
 | **Photo upload failed only on Android** with "Can't reach LandConnect", while every other request worked | Server logs showed the upload never arrived. Expo SDK 58 replaces the global `fetch` with `expo/fetch`, which can't send React Native's `{ uri, name, type }` FormData part, so it threw before sending. Photos are now sent as an `expo-file-system` `File`, and the server decides the type from the bytes. |
-| **A call took ~4 s to ring** on the hosted server | Measured per query: Neon was in Singapore and the API in France, ~165 ms per query, and an invite runs several in a row. Moved the database to Frankfurt: ~7 ms per query, ring in ~0.3 s. |
+| **A call took ~4 s to ring** on the hosted server | Measured per query: Neon was in Singapore and the API in France, ~165 ms per query, and an invite runs several in a row. Moved the database to Frankfurt: ~7 ms per query, ring in ~0.3 s. Later the whole API moved to a Mumbai VM with Postgres on the same box (Neon has no Mumbai region; Singapore measured ~65 ms per round trip): ring in ~80 ms. |
 | **Video was soft and "your connection is weak" kept flashing** | LiveKit's server logs showed repeated "channel congestion": media went India → France → India through the self-hosted SFU. Moved media to LiveKit Cloud (connect time from India ~77 ms vs ~190 ms) and only warn when poor quality lasts 4 s. |
 | **Ringing continued after Cancel or Accept**, and doubled when Speaker was tapped | `adb shell dumpsys audio` showed two of the app's players still playing: `remove()` in expo-audio doesn't stop a looping player on Android. One long-lived player per tone, paused to stop. |
 | **A malformed socket message could crash the API** | A test sending `body: 12345` produced an unhandled rejection (`body?.trim is not a function`), which ends a Node 24 process and every call on it. Added a per-event schema guard with rate limiting; the test now passes. |

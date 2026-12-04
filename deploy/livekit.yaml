@@ -10,7 +10,7 @@ rtc:
 turn:
   # Relays media for phones behind carrier-grade NAT (common on Indian 4G).
   enabled: true
-  domain: rtc.213-136-67-77.sslip.io
+  domain: rtc.147-93-168-181.sslip.io
   udp_port: 3478
   relay_range_start: 30000
   relay_range_end: 40000

@@ -1,10 +1,20 @@
-# Production on one VM: API + LiveKit. TLS is done by a Caddy in front (see deploy/README.md).
+# Production on one VM: Postgres + API (+ optional LiveKit). TLS is done by a Caddy in front (see deploy/README.md).
 # Host networking: LiveKit needs the UDP port range without docker-proxy; the API is one instance (call state is in memory).
 services:
+  # Same box as the API: a call invite runs several queries in a row, so the database must be ~0 ms away.
+  db:
+    image: postgres:18-alpine
+    network_mode: host
+    command: -c listen_addresses=127.0.0.1
+    env_file: .env.db # POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck: { test: pg_isready -h 127.0.0.1 -U lc, interval: 5s, retries: 10 }
+    restart: unless-stopped
   api:
     build: { context: .., dockerfile: apps/api/Dockerfile }
     network_mode: host
     env_file: .env.api
+    depends_on: { db: { condition: service_healthy } }
     restart: unless-stopped
   # Calls use LiveKit Cloud (nearest edge for Indian users). This self-hosted server is kept as a fallback:
   #   docker compose -p landconnect --profile selfhosted-livekit up -d livekit   (+ point LIVEKIT_* at it, open the UDP ports)
@@ -16,3 +26,5 @@ services:
     env_file: .env.livekit # LIVEKIT_KEYS="<key>: <secret>"
     volumes: [./livekit.yaml:/etc/livekit.yaml:ro]
     restart: unless-stopped
+volumes:
+  pgdata:
