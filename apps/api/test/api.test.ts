@@ -152,7 +152,7 @@ describe('email codes', () => {
 
     const u = await user('broker');
     expect((await api('POST', '/auth/password/forgot', undefined, { email: u.user.email })).status).toBe(204);
-    expect(outbox.at(-1)!.subject).toMatch(/resets your LandConnect password/);
+    expect(outbox.at(-1)!.subject).toMatch(/resets your LandLink password/);
     const code = codeFor(u.user.email);
     const reset = await api<AuthResponse>('POST', '/auth/password/reset', undefined, {
       email: u.user.email,

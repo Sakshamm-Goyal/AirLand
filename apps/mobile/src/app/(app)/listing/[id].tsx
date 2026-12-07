@@ -103,7 +103,7 @@ function Detail({ l }: { l: Listing }) {
       title: l.waterSource ? `Water: ${l.waterSource}` : 'Water source not stated',
       body: l.waterSource ? 'Water available on the land.' : 'Ask the owner in chat.',
     },
-    { icon: Lock, title: 'Your number stays private', body: 'Chat and call the owner inside LandConnect.' },
+    { icon: Lock, title: 'Your number stays private', body: 'Chat and call the owner inside LandLink.' },
   ].filter((h): h is { icon: typeof Ruler; title: string; body: string } => h != null);
 
   return (

@@ -30,7 +30,7 @@ export default function SignUp() {
 
   return (
     <FormScreen
-      title="Join LandConnect"
+      title="Join LandLink"
       subtitle="Pick how you'll use the app. You can switch any time in Profile."
       footer={<Button title="Create account" onPress={submit} loading={signUp.isPending} />}
     >

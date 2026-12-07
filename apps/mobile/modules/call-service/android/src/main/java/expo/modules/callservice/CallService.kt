@@ -18,7 +18,7 @@ class CallService : Service() {
   override fun onBind(intent: Intent?): IBinder? = null
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-    val title = intent?.getStringExtra("title") ?: "LandConnect call"
+    val title = intent?.getStringExtra("title") ?: "LandLink call"
     val text = intent?.getStringExtra("text") ?: "Tap to return to the call"
     val video = intent?.getBooleanExtra("video", false) ?: false
 

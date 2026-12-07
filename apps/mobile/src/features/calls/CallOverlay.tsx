@@ -141,7 +141,7 @@ function Ringing() {
     <View style={{ flex: 1, paddingTop: insets.top + 64, paddingBottom: insets.bottom + 32, justifyContent: 'space-between' }}>
       <View>
         <Text variant="label" style={{ color: '#8FA59A', textAlign: 'center', marginBottom: 28 }}>
-          LandConnect {label} call
+          LandLink {label} call
         </Text>
         <PeerHeader peer={peer} listingTitle={listingTitle} status={status} />
       </View>
@@ -254,7 +254,7 @@ function CallStage() {
   useEffect(() => {
     const isVideo = kind === 'video';
     if (connected)
-      callService.start(`${isVideo ? 'Video' : 'Voice'} call · ${peer?.name ?? 'LandConnect'}`, 'Tap to return to the call', isVideo);
+      callService.start(`${isVideo ? 'Video' : 'Voice'} call · ${peer?.name ?? 'LandLink'}`, 'Tap to return to the call', isVideo);
   }, [connected, kind, peer?.name]);
   useEffect(() => callService.stop, []);
 

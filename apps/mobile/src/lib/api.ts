@@ -57,7 +57,7 @@ async function request<T>(path: string, { method = 'GET', body, form, auth = tru
       signal,
     });
   } catch {
-    throw new ApiError(0, "Can't reach LandConnect. Check your connection.");
+    throw new ApiError(0, "Can't reach LandLink. Check your connection.");
   }
 
   if (res.status === 401 && auth && !retried && (await refreshSession()))

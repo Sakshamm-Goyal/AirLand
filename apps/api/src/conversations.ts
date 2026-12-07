@@ -74,7 +74,7 @@ async function pushToOffline(ids: string[], conversationId: string, senderId: st
       .select({ id: users.id, name: users.name, pushToken: users.pushToken })
       .from(users)
       .where(inArray(users.id, [...offline, senderId]));
-    const from = rows.find((r) => r.id === senderId)?.name ?? 'LandConnect';
+    const from = rows.find((r) => r.id === senderId)?.name ?? 'LandLink';
     for (const r of rows) if (r.id !== senderId) void sendPush(r.pushToken, from, body.slice(0, 120), { type: 'message', conversationId });
   } catch (err) {
     console.error(err);

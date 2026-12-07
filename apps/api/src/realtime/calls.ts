@@ -117,7 +117,7 @@ export function registerCallHandlers(io: IO, socket: Sock) {
         ringing.set(id, call);
         ack({ ok: true, data: { callId: id, expiresAt } });
         io.to(`user:${calleeId}`).emit('call:incoming', invite);
-        void sendPush(callee.pushToken, `${caller!.name}`, `Incoming ${kind} call on LandConnect`, { type: 'call', callId: id });
+        void sendPush(callee.pushToken, `${caller!.name}`, `Incoming ${kind} call on LandLink`, { type: 'call', callId: id });
       } catch (err) {
         console.error(err);
         fail(ack, 'Could not start the call');

@@ -35,7 +35,7 @@ export default function Welcome() {
         style={StyleSheet.absoluteFill}
       />
       <View style={[styles.brand, { top: insets.top + 14 }]}>
-        <Text style={styles.wordmark}>LandConnect</Text>
+        <Text style={styles.wordmark}>LandLink</Text>
       </View>
       <View style={{ flex: 1, justifyContent: 'flex-end', paddingHorizontal: gutter, paddingBottom: insets.bottom + 16, gap: 22 }}>
         <Animated.View entering={FadeInDown.duration(500)} style={{ gap: 12 }}>

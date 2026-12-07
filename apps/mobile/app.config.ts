@@ -1,25 +1,25 @@
 import type { ExpoConfig } from 'expo/config';
 
 const config: ExpoConfig = {
-  name: 'LandConnect',
+  name: 'LandLink',
   slug: 'landconnect',
   owner: 'samcook',
   version: '1.0.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
-  scheme: 'landconnect',
+  scheme: 'landlink',
   userInterfaceStyle: 'automatic',
   ios: {
-    bundleIdentifier: 'com.landconnect.app',
+    bundleIdentifier: 'in.landlink.app',
     supportsTablet: false,
     infoPlist: {
-      NSCameraUsageDescription: 'LandConnect uses the camera for video calls and listing photos.',
-      NSMicrophoneUsageDescription: 'LandConnect uses the microphone for voice and video calls.',
+      NSCameraUsageDescription: 'LandLink uses the camera for video calls and listing photos.',
+      NSMicrophoneUsageDescription: 'LandLink uses the microphone for voice and video calls.',
       UIBackgroundModes: ['audio', 'voip'],
     },
   },
   android: {
-    package: 'com.landconnect.app',
+    package: 'in.landlink.app',
     adaptiveIcon: { backgroundColor: '#14301F', foregroundImage: './assets/images/android-icon-foreground.png' },
     permissions: [
       'CAMERA',

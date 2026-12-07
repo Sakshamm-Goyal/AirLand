@@ -49,7 +49,7 @@ async function newUser(browser: Browser, who: { name: string; email: string }, r
   // Sign-up mails a code and asks for it. Sellers enter it; buyers skip and get a reminder banner instead.
   await expect(page.getByText('Check your email')).toBeVisible();
   if (role === 'Seller') {
-    await page.getByLabel('Verification code').fill(await mailedCode(who.email, /is your LandConnect code/));
+    await page.getByLabel('Verification code').fill(await mailedCode(who.email, /is your LandLink code/));
     await expect(page.getByLabel('Search listings')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Verify your email' })).toHaveCount(0);
   } else {
@@ -198,7 +198,7 @@ test('forgot password: emailed code sets a new password and signs in', async () 
   await visible(s, /send a 6-digit code to reset it/);
   await s.getByLabel('Email').last().fill(seller.email);
   await s.getByRole('button', { name: 'Send code' }).click();
-  await s.getByLabel('Verification code').fill(await mailedCode(seller.email, /resets your LandConnect password/));
+  await s.getByLabel('Verification code').fill(await mailedCode(seller.email, /resets your LandLink password/));
   await s.getByRole('textbox', { name: 'New password' }).fill('a-new-password-1');
   await s.getByRole('button', { name: 'Reset password' }).click();
   await expect(s.getByLabel('Search listings')).toBeVisible();

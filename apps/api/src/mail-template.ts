@@ -43,16 +43,16 @@ export function codeEmail(p: { name: string; email: string; code: string; headin
         <tr><td style="padding-top:20px">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF0F4;border-radius:12px">
             <tr><td style="padding:14px 16px;font:400 13px/1.55 ${FONT};color:#484848">
-              <strong style="color:#222222">Keep this code to yourself.</strong> LandConnect will never ask for it on a call, in chat or by email.
+              <strong style="color:#222222">Keep this code to yourself.</strong> LandLink will never ask for it on a call, in chat or by email.
             </td></tr>
           </table>
         </td></tr>
       </table>
     </td></tr>
     <tr><td style="padding:20px 8px 0;font:400 12px/1.6 ${FONT};color:#6A6A6A;text-align:center">
-      Sent to ${esc(p.email)} because this address was entered in LandConnect.<br>
+      Sent to ${esc(p.email)} because this address was entered in LandLink.<br>
       If that wasn't you, ignore this email and nothing will change.<br><br>
-      <span style="color:#222222;font-weight:600">LandConnect</span> · Buy and sell land, privately. Phone numbers stay hidden.
+      <span style="color:#222222;font-weight:600">LandLink</span> · Buy and sell land, privately. Phone numbers stay hidden.
     </td></tr>
   </table>
 </td></tr>
@@ -66,7 +66,7 @@ ${p.intro.charAt(0).toUpperCase()}${p.intro.slice(1)}
 
     ${p.code}
 
-It expires in ${p.ttlMin} minutes. Keep it to yourself: LandConnect will never ask for it on a call, in chat or by email.
+It expires in ${p.ttlMin} minutes. Keep it to yourself: LandLink will never ask for it on a call, in chat or by email.
 
 If you didn't ask for this, ignore this email and nothing will change.
 `;

@@ -51,7 +51,7 @@ export async function buildApp() {
   await app.register(multipart);
   await app.register(swagger, {
     openapi: {
-      info: { title: 'LandConnect API', version: '0.1.0' },
+      info: { title: 'LandLink API', version: '0.1.0' },
       components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } },
     },
     transform: jsonSchemaTransform,

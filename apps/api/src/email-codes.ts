@@ -45,14 +45,14 @@ const digest = (userId: string, purpose: Purpose, code: string) =>
 
 const COPY: Record<Purpose, (code: string) => { subject: string; heading: string; intro: string }> = {
   verify_email: (code) => ({
-    subject: `${code} is your LandConnect code`,
+    subject: `${code} is your LandLink code`,
     heading: 'Verify your email',
-    intro: 'enter this code in the LandConnect app to confirm this email is yours.',
+    intro: 'enter this code in the LandLink app to confirm this email is yours.',
   }),
   reset_password: (code) => ({
-    subject: `${code} resets your LandConnect password`,
+    subject: `${code} resets your LandLink password`,
     heading: 'Reset your password',
-    intro: 'enter this code in the LandConnect app to choose a new password.',
+    intro: 'enter this code in the LandLink app to choose a new password.',
   }),
 };
 

@@ -35,7 +35,7 @@ export async function uploadPhoto(uri: string): Promise<string> {
     form.append('file', await (await fetch(file)).blob(), 'photo.jpg');
   } else {
     // SDK 58 swaps global fetch for expo/fetch, which can't read React Native's { uri, name, type } parts
-    // (it threw before sending: "Can't reach LandConnect"). A file-system File is a Blob it can read.
+    // (it threw before sending: "Can't reach LandLink"). A file-system File is a Blob it can read.
     form.append('file', new File(file) as unknown as Blob, 'photo.jpg');
   }
   try {

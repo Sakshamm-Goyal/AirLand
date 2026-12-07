@@ -65,11 +65,15 @@ WebRTC needs native code, so the app runs in a **development build**, not Expo G
 
 **Demo accounts** (seeded): `buyer@demo.test`, `seller@demo.test`, `broker@demo.test`, password `landconnect123`. The sign-in screen has one-tap buttons for them.
 
-## Build the APK
+## Build the APK / Play Store bundle
+
+On the Play Store the app is called **LandLink** (package `in.landlink.app`); the repo and code keep the LandConnect name.
 
 ```bash
 cd apps/mobile
-npx eas-cli build -p android --profile preview    # installable APK, points at the hosted API
+npx eas-cli build -p android --profile preview      # installable APK, points at the hosted API
+npx eas-cli build -p android --profile production   # signed .aab for Play Console (versionCode auto-increments)
+npx eas-cli submit -p android --profile production  # optional: upload to the internal track (needs a Play service-account key)
 ```
 
 ## Deploy the API
